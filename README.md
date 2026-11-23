@@ -1,113 +1,49 @@
-# Yudistio Portfolio v3
+# Gedung Yudistio
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white&labelColor=20232a)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white&labelColor=1a1a2e)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0f172a)
-![GSAP](https://img.shields.io/badge/GSAP-3.15-88CE02?style=flat-square&logo=greensock&logoColor=white&labelColor=0e0e0e)
+Portofolio [yudistioizza.com](https://yudistioizza.com). Halamannya adalah potongan melintang sebuah gedung. Pengunjung naik lift dari atap sampai lobi, dan setiap lantai berisi satu hal yang pernah saya kerjakan.
 
----
+| Lantai | Isi |
+| --- | --- |
+| R Atap | Nama, peran, angka singkat |
+| 6 Meja Yudis | Profil dan foto |
+| 5 Ruang mesin | Tech stack, dipakai di proyek mana |
+| 4 Arsip karier | Pengalaman kerja, pendidikan, sertifikat |
+| 3 Studio proyek | Ruang, Kos, AppHub, InsightHub, masing-masing dengan demo kecil |
+| 2 Ruko klien | Website INTEX Indonesia, HIP Land, Limus Biz Estate |
+| 1 Kantor YIAK | Software house bersama Alvito, brief langsung ke WhatsApp |
+| L Lobi | Pintu HRD dan pintu klien |
 
-## ✨ Features
+Ada juga kucing yang bersembunyi, pintu yang bisa dibuka, dan satu lantai yang tidak ada di denah.
 
-- 🌗 **Dark / Light mode** with smooth transition
-- 🌐 **Bilingual** — Indonesian & English (i18n via context)
-- 🎞️ **GSAP ScrollTrigger** animations on every section
-- 🌌 **Three.js** particle background on Hero
-- 🖱️ **Lenis** smooth scrolling
-- 📱 **Fully responsive** — 5 breakpoints (320px → 1280px+)
-- ⚡ **Vite** for blazing-fast dev & optimized builds
+## Cara kerja
 
----
+- Scroll hanya bergerak di dalam satu lantai. Di ujung lantai, scroll terus atau tekan **Turun** untuk naik lift ke lantai berikutnya.
+- Tombol lantai di kanan langsung membawa lift ke lantai tujuan.
+- **Lewat tangga** di bilah atas membuka versi teks biasa, enak untuk dibaca cepat atau dicetak. Bisa juga lewat `?tangga`.
+- Tema siang atau malam mengikuti jam WIB. Paksa dengan `?siang` atau `?malam`.
+- Menghormati `prefers-reduced-motion`.
 
-## 🛠️ Tech Stack
+## Teknologi
 
-| Category          | Technology           | Version |
-| ----------------- | -------------------- | ------- |
-| ⚡ Build Tool     | Vite                 | 8.x     |
-| ⚛️ UI Framework   | React                | 19.x    |
-| 🎨 Styling        | Tailwind CSS         | 4.2     |
-| 💫 Animation      | GSAP + ScrollTrigger | 3.15    |
-| 🌌 3D / Particles | Three.js             | 0.176   |
-| 🖱️ Smooth Scroll  | Lenis                | 1.3     |
-| 🔷 Language       | TypeScript           | 5.x     |
+Vite dan JavaScript biasa, tanpa framework. Semua adegan pixel digambar dengan Canvas 2D, jadi tidak ada library animasi atau 3D yang perlu diunduh.
 
----
+| Berkas | Isi |
+| --- | --- |
+| `index.html` | Struktur gedung |
+| `src/data.js` | Semua teks: pengalaman, proyek, klien, kontak |
+| `src/app.js` | Lift, lantai, demo, dan adegan pixel |
+| `src/style.css` | Tampilan |
+| `public/` | Gambar, CV, dan `CNAME` |
 
-## 🚀 Getting Started
+Untuk mengubah isi, cukup edit `src/data.js`.
+
+## Menjalankan
 
 ```bash
-# Clone the repo
-git clone https://github.com/yudistioizza/portfolio-v3.git
-cd portfolio-v3
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm run dev       # http://localhost:5173
+npm run build     # hasil di dist/
+npm run deploy    # build lalu terbitkan dist/ ke branch gh-pages
 ```
 
----
-
-## 📁 Project Structure
-
-```
-portfolio-v3/
-├── public/
-│   ├── favicon.svg                      # Navbar icon (light mode)
-│   ├── favicon_dark.svg                 # Navbar icon (dark mode)
-│   ├── longicon.svg                     # Footer wordmark (light mode)
-│   ├── longicon_dark.svg                # Footer wordmark (dark mode)
-│   ├── foto.jpg                         # Profile photo
-│   └── CV-Yudistio-Izza-Al-Farisi.pdf  # Resume / CV
-│
-├── src/
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Navbar.tsx               # Navigation bar
-│   │   │   └── Footer.tsx               # Footer / Contact section
-│   │   └── sections/
-│   │       ├── Hero.tsx
-│   │       ├── About.tsx
-│   │       ├── Projects.tsx
-│   │       ├── Skills.tsx
-│   │       ├── Leadership.tsx
-│   │       └── Contact.tsx
-│   ├── lib/
-│   │   ├── data.ts                      # ← All content lives here
-│   │   └── context.tsx                  # App context (theme, lang, i18n)
-│   ├── App.tsx                          # Lenis setup + layout
-│   └── index.css                        # Tailwind v4 theme & CSS variables
-```
-
----
-
-## ✏️ Customization
-
-All content is centralized in **`src/lib/data.ts`** — edit this file to update:
-
-- Personal info (name, email, location, title)
-- Social links (LinkedIn, GitHub)
-- Projects & descriptions
-- Skills & technologies
-- Experience / timeline
-- Leadership & organizational roles
-- CV / resume path
-
----
-
-## 👤 Author
-
-**Yudistio Izza Al Farisi**  
-Full-Stack Web Developer · Bekasi, Indonesia
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Yudistio-0A66C2?style=flat-square&logo=linkedin)](https://linkedin.com/in/yudistioizza)
-[![GitHub](https://img.shields.io/badge/GitHub-yudistioizza-181717?style=flat-square&logo=github)](https://github.com/yudistioizza)
-[![Email](https://img.shields.io/badge/Email-yudistioizza@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:yudistioizza@gmail.com)
+Domain `yudistioizza.com` diatur lewat `public/CNAME`, yang ikut tersalin ke `dist/` setiap build.
